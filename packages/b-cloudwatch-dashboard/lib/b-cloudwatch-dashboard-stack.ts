@@ -1,16 +1,23 @@
 import * as cdk from 'aws-cdk-lib/core';
 import { Construct } from 'constructs';
-// import * as sqs from 'aws-cdk-lib/aws-sqs';
+import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
 
 export class BCloudwatchDashboardStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
 
-    // The code that defines your stack goes here
+    // CloudWatchダッシュボードを作成
+    const dashboard = new cloudwatch.Dashboard(this, 'MyDashboard', {
+      dashboardName: 'MyFirstDashboard',
+    });
 
-    // example resource
-    // const queue = new sqs.Queue(this, 'BCloudwatchDashboardQueue', {
-    //   visibilityTimeout: cdk.Duration.seconds(300)
-    // });
+    // テキストウィジェットを追加
+    dashboard.addWidgets(
+      new cloudwatch.TextWidget({
+        markdown: '# Hello CloudWatch\n\nCDKで作成したダッシュボードです。',
+        width: 24,
+        height: 3,
+      }),
+    );
   }
 }
